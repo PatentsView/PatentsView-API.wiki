@@ -20,7 +20,11 @@
 1. Configure IIS
   1. Run the PHP Manager
     1. It will say the it has some recommendations. Accept those, which are to set index.php as a default doc and to monitor changes to the php.ini file.
-  1. Added IIS_IUSRS permission to c:\PatentsView-API (read&exec, list, read)
-  1. Created a new site called querymodule_v0 with a a path to c:\PatentsView-Api\querymodule\public_html
-1. Add a Windows firewall rule if you defined the site to use anything other than port 80.
-  1. For example, add an inbound rule to allow TCP port 8080.
+1. Set up sites
+  1. These instructions are for just one model for setting up the sites in IIS. You may want to do it differently.
+  1. Copy the contents of `c:\PatentsView-API` to `c:\qm\current` and to (assuming this is for version 1) `c:\qm\v1`.
+  1. Create a virtual directory called `api` off of the default site and point it to `c:\qm\current\querymodule\public_html`.
+  1. Create a virtual dir off the `api` vdir called `v1` and point it to `c:\qm\v1\querymodule\public_html`.
+  1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
+  1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
+    1. Do this for all other vN directories.
