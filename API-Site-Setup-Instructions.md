@@ -1,8 +1,24 @@
-PHP Setup
+#Instructions for Setting Up a Server for PatentsView API
 
-Install PHP
-	http://www.microsoft.com/web/gallery/install.aspx?appid=PHP53
-	This downloaded a file called php53.exe
+1. Using the Windows Server Manager, add the Web Server (IIS) role.
+  1. While going through that wizard, be sure to include: HTTP Activation - which is under the .NET 4.5 group. Clicking that will confirm to add a slew of other features.
+2. Install PHP via the Web Platform Installer
+  1. http://www.microsoft.com/web/gallery/install.aspx?appid=PHP53 and click the "Install Now" button.
+  2. A PHP53.exe file should've been downloaded. Run it.
+  3. On the Prerequisites pages, deselect the drivers for SQL Server.
+  4. Click install.
+  5. It will probably say that it failed to install "PHP Manager for IIS", so we install it manually.
+3. Installed PHP Manager directly.
+  1. Download and install .NET 3.5 framework from here: http://www.microsoft.com/en-us/download/details.aspx?id=22
+  1. Go to this page: http://phpmanager.codeplex.com/releases/view/69115
+  2. Download "PHP Manager 1.2 for IIS 7 - x64"
+  3. Run the download.
+  4. It will ask to download and install .NET 2.0. Do that.
+
+
+2. Install PHP
+  1. Go to this site and click on install. This will run the Web Platform installer. http://www.microsoft.com/web/gallery/install.aspx?appid=PHP53
+  2. This downloaded a file called php53.exe. Run it.
 	As part of it installing, it installed
 		PHP Manager fo IIS
 		MS Drivers for PHP 5.3 for SQL Server in IIS - but I clicked on the X and removed this
