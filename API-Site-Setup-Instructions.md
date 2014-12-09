@@ -37,3 +37,4 @@
 1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
   1. Do this for all other vN directories.
 1. Edit the `c:\qm\vX\querymodule\public_html\web.config` and delete the `httpProtocol` section.
+1. **Special Note**: The app\config.php file does not (or at least should not) be in Github, so you will need to make any necessary changes to it, for the current and new version, by hand. This is intentional so as to prevent accidentally getting a config.php that has setting for development or test in it. The config-sample.php should be used as an example.
