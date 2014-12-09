@@ -28,3 +28,10 @@
   1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
   1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
     1. Do this for all other vN directories.
+1. Update sites with new code version
+  1. Copy the contents of `c:\PatentsView-API` to `c:\qm\current` and to (assuming this is for version X) `c:\qm\vX`.
+  1. Create a virtual dir off the `api` vdir called `vX` and point it to `c:\qm\vX\querymodule\public_html`.
+  1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
+  1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
+    1. Do this for all other vN directories.
+  1. Edit the `c:\qm\vX\querymodule\public_html\web.config` and delete the `httpProtocol` section.
