@@ -31,10 +31,12 @@
     1. Do this for all other vN directories.
 
 ## Add New Version
-1. Copy the contents of `c:\PatentsView-API` to `c:\qm\current` and to (assuming this is for version X) `c:\qm\vX`.
+1. Get the latest code from github into `c:\PatentsView-API`.
+1. Copy the contents of `c:\PatentsView-API\querymodule` to `c:\qm\current\querymodule` and to (assuming this is for version X) `c:\qm\vX\querymodule`. When copying to current, it will ask to overwrite files - go ahead and do that.
 1. Create a virtual dir off the `api` vdir called `vX` and point it to `c:\qm\vX\querymodule\public_html`.
 1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
+  - <rule name="slimCurrent" patternSyntax="Wildcard">
 1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
   1. Do this for all other vN directories.
 1. Edit the `c:\qm\vX\querymodule\public_html\web.config` and delete the `httpProtocol` section.
-1. **Special Note**: The `app\config.php` file does not (or at least should not) be in Github, so you will need to make any necessary changes to it, for the current and new version, by hand. This is intentional so as to prevent accidentally getting a config.php that has setting for development or test in it. The config-sample.php should be used as an example.
+1. **Special Note**: The `app\config.php` file does not (or at least should not) be in Github, so you will need to make any necessary changes to it, for the current and new version, by hand; a good start would be to copy the pre-existing one from the prior version directory. This is intentional so as to prevent accidentally getting a config.php that has setting for development or test in it. The config-sample.php could be used as an example.
