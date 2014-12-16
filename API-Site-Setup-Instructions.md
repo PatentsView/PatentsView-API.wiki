@@ -35,7 +35,7 @@
 1. Copy the contents of `c:\PatentsView-API\querymodule` to `c:\qm\current\querymodule` and to (assuming this is for version X) `c:\qm\vX\querymodule`. When copying to current, it will ask to overwrite files - go ahead and do that.
 1. Create a virtual dir off the `api` vdir called `vX` and point it to `c:\qm\vX\querymodule\public_html`.
 1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
-  - <rule name="slimCurrent" patternSyntax="Wildcard">
+  - `<rule name="slimCurrent" patternSyntax="Wildcard">`
 1. Go into the URL Rewrite for the `v1` vdir and remove the "slimCurrent" rule.
   1. Do this for all other vN directories.
 1. Edit the `c:\qm\vX\querymodule\public_html\web.config` and delete the `httpProtocol` section.
