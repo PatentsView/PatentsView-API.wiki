@@ -31,6 +31,10 @@
     1. Do this for all other vN directories.
 
 ## Add New Version
+1. Create the updated HTML version of the API documentation:
+  1. On a dev or test server, in the `PatentsView-API\doc` directory, run this command: `make_doc.py > ..\public_html\doc.html`
+  1. Check that file into Github.
+1. The rest of these steps are for the production server.
 1. Get the latest code from github into `c:\PatentsView-API`.
 1. Copy the contents of `c:\PatentsView-API\querymodule` to `c:\qm\current\querymodule` and to (assuming this is for version X) `c:\qm\vX\querymodule`. When copying to current, it will ask to overwrite files - go ahead and do that.
 1. Create a virtual dir off the `api` vdir called `vX` and point it to `c:\qm\vX\querymodule\public_html`.
