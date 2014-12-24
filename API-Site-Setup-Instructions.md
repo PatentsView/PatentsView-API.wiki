@@ -44,4 +44,5 @@
   1. Do this for all other vN directories.
 1. Edit the `c:\qm\vX\querymodule\public_html\web.config` and delete the `httpProtocol` section.
 1. **Special Note**: The `app\config.php` file does not (or at least should not) be in Github, so you will need to make any necessary changes to it, for the current and new version, by hand; a good start would be to copy the pre-existing one from the prior version directory. This is intentional so as to prevent accidentally getting a config.php that has setting for development or test in it. The config-sample.php could be used as an example.
-1. Truncate the PVSupport.QueryDef and PVSupport.QueryResults tables. Note: Be sure to use the database name as defined in the config.php from the prior step; it may not be PVSupport.
+1. If using the same PVSupport as the prior version of the API, as defined in the config.php, then truncate the PVSupport.QueryDef and PVSupport.QueryResults tables. Otherwise create new PVSupport DB with the name in the config.php file for the current version; the scripts are in the DBScripts folder.
+  1. **Note**: Be sure to use the database name as defined in the config.php from the prior step; it may not be PVSupport.
