@@ -36,6 +36,7 @@
   1. Check that file into Github.
 1. The rest of these steps are for the production server.
 1. Get the latest code from github into `c:\PatentsView-API`.
+1. It is a good idea, though not necessary, to stop the web site (in IIS) prior to updating.
 1. Copy the contents of `c:\PatentsView-API\querymodule` to `c:\qm\current\querymodule` and to (assuming this is for version X) `c:\qm\vX\querymodule`. When copying to current, it will ask to overwrite files - go ahead and do that.
 1. Create a virtual dir off the `api` vdir called `vX` and point it to `c:\qm\vX\querymodule\public_html`.
 1. Edit the `c:\qm\current\querymodule\public_html/web.config` file and change the name of the rewrite rule from "slim" to "slimCurrent".
@@ -46,3 +47,4 @@
 1. **Special Note**: The `app\config.php` file does not (or at least should not) be in Github, so you will need to make any necessary changes to it, for the current and new version, by hand; a good start would be to copy the pre-existing one from the prior version directory. This is intentional so as to prevent accidentally getting a config.php that has setting for development or test in it. The config-sample.php could be used as an example.
 1. If using the same PVSupport as the prior version of the API, as defined in the config.php, then truncate the PVSupport.QueryDef and PVSupport.QueryResults tables. Otherwise create new PVSupport DB with the name in the config.php file for the current version; the scripts are in the DBScripts folder.
   1. **Note**: Be sure to use the database name as defined in the config.php from the prior step; it may not be PVSupport.
+1. Start the web site if you had stopped it before.
