@@ -31,9 +31,8 @@
     1. Do this for all other vN directories.
 
 ## Add New Version
-1. Create the updated HTML version of the API documentation:
-  1. On a dev or test server, in the `PatentsView-API\doc` directory, run this command: `make_doc.py > ..\public_html\doc.html`
-  1. Check that file into Github.
+1. Create the updated HTML version of the API documentation. This step requires the jinja2 package for python.
+  1. On a dev or test server, in the `PatentsView-API\doc` directory, run this command: `make_doc.py > ..\public_html`
 1. The rest of these steps are for the production server.
 1. Get the latest code from github into `c:\PatentsView-API`.
 1. It is a good idea, though not necessary, to stop the web site (in IIS) prior to updating.
